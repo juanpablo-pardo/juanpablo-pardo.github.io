@@ -1,297 +1,528 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>    
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Pablo Pardo</title>
-    <link rel="icon" href="pablo2.jpg" type="image/x-icon">
-    <link href="style.css" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  </head>
-  <body>
-    <header>
-      <nav class="menu">
-        <a class="selected" href="index.html">Inicio</a>    
-        <a href="canal.html">Canal</a>
-        <a href="clases.html">Clases</a>
-        <a href="contacto.html">Contacto</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curriculum Vitae de Juan Pablo Pardo Pérez — Inteligencia Artificial, Educación, Proyectos Profesionales y Trayectoria.">
+  <meta name="theme-color" content="#F4F2ED">
+  <title>Juan Pablo Pardo Pérez — Inteligencia Artificial</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23151514'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4F2ED' font-family='Georgia,serif' font-style='italic' font-size='30'%3EJP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Juan Pablo Pardo Pérez — Inicio">
+        <span class="brand-mark" aria-hidden="true">JP</span>
+        <span class="brand-name">Juan Pablo Pardo<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#educacion" data-i18n="nav.education">Educación</a>
+        <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+        <a href="#habilidades" data-i18n="nav.skills">Hard Skills</a>
+        <a href="#trayectoria" data-i18n="nav.additional">Trayectoria</a>
+        <a href="#contacto" class="nav-cta" data-i18n="nav.contact">Contacto</a>
       </nav>
-      <div class="dark-mode-container">
-        <button id="dark-mode-toggle" class="dark-mode-button" aria-label="Cambiar modo oscuro/claro">
-          <i class="fas fa-moon"></i>
-          <i class="fas fa-sun"></i>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+          <span class="burger" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
-    </header>
-    
-    <main class="content">
-      <section class="profile-section">
-        <img src="profile.jpg" class="profile-image" alt="Juan Pablo Pardo">
-        <h1>Hola, me llamo Juan Pablo 👋</h1>
-        <p class="presentation"><strong>Soy estudiante y divulgador de Inteligencia Artificial. Participo en proyectos de investigación en el campo de la IA y el Machine Learning y desarrollo soluciones de automatización para empresas. ¡Pongámonos en contacto!</strong></p>
-        <div class="button-group">
-          <button onclick="window.open('Curriculum Español.pdf')">Curriculum (Español)</button>
-          <button onclick="window.open('Curriculum Inglés.pdf')">Curriculum (English)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow load-in" style="--d: 0">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Grado en Inteligencia Artificial · USC</span>
+          </p>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="load-in" style="--d: 1">Juan Pablo</span></span>
+            <span class="line"><span class="load-in" style="--d: 2"><em>Pardo Pérez</em><span class="accent-dot">.</span></span></span>
+          </h1>
+
+          <p class="hero-subtitle load-in" style="--d: 3" data-i18n="hero.subtitle">
+            Grado en Inteligencia Artificial (Universidad de Santiago de Compostela) y Máster de Inteligencia Artificial en Investigación Clínica (Tech Global University).
+          </p>
+
+          <div class="hero-actions load-in" style="--d: 4">
+            <a href="Curriculum%20Espa%C3%B1ol.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span data-i18n="hero.cvEs">Currículum (Español)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9"></path>
+              </svg>
+            </a>
+            <a href="Curriculum%20Ingl%C3%A9s.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="hero.cvEn">Resume (English)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+
+          <dl class="hero-contact load-in" style="--d: 5">
+            <div class="contact-item">
+              <dt data-i18n="contact.email">Correo</dt>
+              <dd>
+                <a href="mailto:pabloparper@gmail.com">pabloparper@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="pabloparper@gmail.com" aria-label="Copiar correo" title="Copiar correo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="13" height="13" x="9" y="9" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </dd>
+            </div>
+            <div class="contact-item">
+              <dt data-i18n="contact.phone">Teléfono</dt>
+              <dd>
+                <a href="tel:+34617581796">+34 617 58 17 96</a>
+                <button type="button" class="copy-btn" data-copy="+34 617 58 17 96" aria-label="Copiar teléfono" title="Copiar teléfono">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="13" height="13" x="9" y="9" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </dd>
+            </div>
+          </dl>
         </div>
-      </section>
-      
-      <section class="skills-section">
-        <h2>Habilidades Profesionales</h2>
-        
-        <div class="skills-container three-columns">
-          <!-- Columna de Inteligencia Artificial -->
-          <div class="skills-category">
-            <h3>Inteligencia Artificial</h3>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-brands fa-python skill-icon-fa"></i>
-                <span>Python</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-square-root-variable skill-icon-fa"></i>
-                <span>Matemáticas Avanzadas</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-robot skill-icon-fa"></i>
-                <span>Algoritmos de Machine Learning</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-brain skill-icon-fa"></i>
-                <span>Redes Neuronales</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-microchip skill-icon-fa"></i>
-                <span>Frameworks de IA</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-cogs skill-icon-fa"></i>
-                <span>Agentes Autónomos</span>
-              </div>
-            </div>
-          
+
+        <figure class="hero-visual load-in" style="--d: 2">
+          <div class="portrait">
+            <img src="pablo.jpeg" alt="Juan Pablo Pardo Pérez" width="1817" height="2271" class="portrait-img" fetchpriority="high">
           </div>
-          
-          <!-- Columna de Soft Skills -->
-          <div class="skills-category">
-            <h3>Soft Skills</h3>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-people-group skill-icon-fa"></i>
-                <span>Trabajo en equipo</span>
+
+          <div class="ring-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="ring-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
+              </defs>
+              <text><textPath href="#ring-path" textLength="286" lengthAdjust="spacing" data-i18n="hero.badgeRing">INTELIGENCIA ARTIFICIAL · USC · 2024 · </textPath></text>
+            </svg>
+            <span class="ring-core">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5 11 12 12-7 .9-11.4 5.6-12 12-.6-6.4-5-11.1-12-12C7 11 11.4 6.4 12 0z"/></svg>
+            </span>
+          </div>
+
+          <figcaption class="portrait-note">
+            <span class="note-value" data-i18n="hero.badgeScore">9,94/10</span>
+            <span class="note-label" data-i18n="hero.badgeHonors">Matrícula de Honor</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Datos clave (basados en el CV) -->
+      <div class="container">
+        <ul class="facts reveal">
+          <li class="fact">
+            <span class="fact-value">2024<span class="fact-sub">–</span></span>
+            <span class="fact-label" data-i18n="metrics.degree">Grado en Inteligencia Artificial</span>
+          </li>
+          <li class="fact">
+            <span class="fact-value">2025</span>
+            <span class="fact-label" data-i18n="metrics.master">Máster IA en Investigación Clínica</span>
+          </li>
+          <li class="fact">
+            <span class="fact-value">3ª</span>
+            <span class="fact-label" data-i18n="metrics.olympiad">Olimpiada Informática Gallega</span>
+          </li>
+          <li class="fact">
+            <span class="fact-value">6</span>
+            <span class="fact-label" data-i18n="metrics.languages">Idiomas (ES, GL, EN, DE, FR, IT)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Banda de palabras clave -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Python</span><i></i>
+          <span class="serif" data-i18n="skills.ai4">Redes Neuronales</span><i></i>
+          <span>Machine Learning</span><i></i>
+          <span class="serif" data-i18n="experience.featured.tag1">Navegación 3D UAV</span><i></i>
+          <span>TensorFlow</span><i></i>
+          <span class="serif" data-i18n="skills.ai6">Agentes Autónomos</span><i></i>
+          <span>PyTorch</span><i></i>
+          <span class="serif" data-i18n="skills.ai2">Matemáticas Avanzadas</span><i></i>
+          <span>CFD</span><i></i>
+        </div>
+        <div class="marquee-group">
+          <span>Python</span><i></i>
+          <span class="serif" data-i18n="skills.ai4">Redes Neuronales</span><i></i>
+          <span>Machine Learning</span><i></i>
+          <span class="serif" data-i18n="experience.featured.tag1">Navegación 3D UAV</span><i></i>
+          <span>TensorFlow</span><i></i>
+          <span class="serif" data-i18n="skills.ai6">Agentes Autónomos</span><i></i>
+          <span>PyTorch</span><i></i>
+          <span class="serif" data-i18n="skills.ai2">Matemáticas Avanzadas</span><i></i>
+          <span>CFD</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01. Educación -->
+    <section class="section" id="educacion">
+      <div class="container section-grid">
+        <div class="section-aside reveal">
+          <span class="section-num">01</span>
+          <h2 class="section-label" data-i18n="education.title">Educación</h2>
+        </div>
+
+        <div class="section-main">
+          <p class="section-statement reveal" data-i18n="education.subtitle">Formación universitaria y especialización en Inteligencia Artificial.</p>
+
+          <ol class="entry-list">
+            <li class="entry reveal">
+              <span class="entry-date" data-i18n="education.item1.date">2024 – Presente</span>
+              <div class="entry-body">
+                <h3 class="entry-title" data-i18n="education.item1.title">Grado en Inteligencia Artificial</h3>
+                <p class="entry-org" data-i18n="education.item1.org">Universidad de Santiago de Compostela</p>
+              </div>
+              <span class="tag tag-live" data-i18n="education.item1.type">Grado</span>
+            </li>
+            <li class="entry reveal">
+              <span class="entry-date" data-i18n="education.item2.date">2025</span>
+              <div class="entry-body">
+                <h3 class="entry-title" data-i18n="education.item2.title">Máster de Inteligencia Artificial en Investigación Clínica</h3>
+                <p class="entry-org" data-i18n="education.item2.org">Tech Global University</p>
+              </div>
+              <span class="tag" data-i18n="education.item2.type">Máster</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Experiencia Laboral y Proyectos Profesionales -->
+    <section class="section" id="experiencia">
+      <div class="container section-grid">
+        <div class="section-aside reveal">
+          <span class="section-num">02</span>
+          <h2 class="section-label" data-i18n="experience.title">Experiencia Laboral y Proyectos Profesionales</h2>
+        </div>
+
+        <div class="section-main">
+          <p class="section-statement reveal" data-i18n="experience.subtitle">Desarrollo técnico en navegación autónoma y labor docente en matemáticas y tecnología.</p>
+
+          <!-- Proyecto destacado: Ventilaito Lab -->
+          <article class="project reveal">
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="tag tag-on-dark" data-i18n="experience.featured.badge">Proyecto Profesional</span>
+                <span class="project-date" data-i18n="experience.featured.date">2025 – Presente</span>
+              </div>
+              <h3 class="project-title">Ventilaito <em>Lab</em></h3>
+              <p class="project-desc" data-i18n="experience.featured.desc">
+                Motor de guiado autónomo y navegación 3D para UAVs que optimiza trayectorias multi-altura en entornos urbanos, integrando dinámica de fluidos (CFD), indexación espacial y planificación sobre grafos multicapa.
+              </p>
+              <ul class="chip-list chip-list-dark" aria-label="Conceptos técnicos">
+                <li data-i18n="experience.featured.tag1">Navegación 3D UAV</li>
+                <li data-i18n="experience.featured.tag2">Trayectorias multi-altura</li>
+                <li>CFD</li>
+                <li data-i18n="experience.featured.tag4">Indexación espacial</li>
+                <li data-i18n="experience.featured.tag5">Grafos multicapa</li>
+              </ul>
+            </div>
+
+            <div class="project-visual" aria-hidden="true">
+              <canvas id="uav-canvas" class="uav-canvas"></canvas>
+              <div class="visual-hud">
+                <span>UAV · 3D MULTILAYER GRAPH</span>
+                <span>CFD / SPATIAL INDEX</span>
               </div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-comments skill-icon-fa"></i>
-                <span>Comunicación efectiva</span>
+          </article>
+
+          <ol class="entry-list">
+            <li class="entry reveal">
+              <span class="entry-date" data-i18n="experience.teaching1.date">2025 – Presente</span>
+              <div class="entry-body">
+                <h3 class="entry-title" data-i18n="experience.teaching1.title">Profesor de tecnología</h3>
+                <p class="entry-org" data-i18n="experience.teaching1.org">Play Code Academy</p>
               </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-gear skill-icon-fa"></i>
-                <span>Resolución de problemas</span>
+              <span class="tag tag-live" data-i18n="experience.teachingTag">Docencia</span>
+            </li>
+            <li class="entry reveal">
+              <span class="entry-date" data-i18n="experience.teaching2.date">2024 – Presente</span>
+              <div class="entry-body">
+                <h3 class="entry-title" data-i18n="experience.teaching2.title">Profesor particular</h3>
+                <p class="entry-org" data-i18n="experience.teaching2.org">Matemáticas y tecnología</p>
               </div>
+              <span class="tag tag-live" data-i18n="experience.teachingTag">Docencia</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Hard Skills -->
+    <section class="section" id="habilidades">
+      <div class="container section-grid">
+        <div class="section-aside reveal">
+          <span class="section-num">03</span>
+          <h2 class="section-label" data-i18n="skills.title">Hard Skills</h2>
+        </div>
+
+        <div class="section-main">
+          <p class="section-statement reveal" data-i18n="skills.subtitle">Competencias técnicas en Inteligencia Artificial e idiomas.</p>
+
+          <div class="skills-grid">
+            <div class="skills-block reveal">
+              <h3 class="block-title"><span data-i18n="skills.aiTitle">Inteligencia Artificial</span><span class="block-count">06</span></h3>
+              <ol class="skill-list">
+                <li><span class="skill-num">01</span><span class="skill-name" data-i18n="skills.ai1">Python</span></li>
+                <li><span class="skill-num">02</span><span class="skill-name" data-i18n="skills.ai2">Matemáticas Avanzadas</span></li>
+                <li><span class="skill-num">03</span><span class="skill-name" data-i18n="skills.ai3">Algoritmos de Machine Learning</span></li>
+                <li><span class="skill-num">04</span><span class="skill-name" data-i18n="skills.ai4">Redes Neuronales</span></li>
+                <li><span class="skill-num">05</span><span class="skill-name" data-i18n="skills.ai5">Frameworks de IA (TensorFlow, PyTorch)</span></li>
+                <li><span class="skill-num">06</span><span class="skill-name" data-i18n="skills.ai6">Agentes Autónomos</span></li>
+              </ol>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-code-branch skill-icon-fa"></i>
-                <span>Adaptabilidad</span>
+
+            <div class="skills-block reveal">
+              <h3 class="block-title"><span data-i18n="skills.langTitle">Idiomas</span><span class="block-count">06</span></h3>
+              <ul class="lang-list">
+                <li class="lang-row">
+                  <span class="lang-code">ES</span>
+                  <span class="lang-name" data-i18n="skills.lang1">Castellano</span>
+                  <span class="lang-level" data-i18n="skills.native">Nativo</span>
+                  <span class="meter" style="--v: 5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+                <li class="lang-row">
+                  <span class="lang-code">GL</span>
+                  <span class="lang-name" data-i18n="skills.lang2">Gallego</span>
+                  <span class="lang-level" data-i18n="skills.native">Nativo</span>
+                  <span class="meter" style="--v: 5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+                <li class="lang-row">
+                  <span class="lang-code">EN</span>
+                  <span class="lang-name" data-i18n="skills.lang3">Inglés</span>
+                  <span class="lang-level">C2</span>
+                  <span class="meter" style="--v: 5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+                <li class="lang-row">
+                  <span class="lang-code">DE</span>
+                  <span class="lang-name" data-i18n="skills.lang4">Alemán</span>
+                  <span class="lang-level">A2</span>
+                  <span class="meter" style="--v: 2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+                <li class="lang-row">
+                  <span class="lang-code">FR</span>
+                  <span class="lang-name" data-i18n="skills.lang5">Francés</span>
+                  <span class="lang-level" data-i18n="skills.basic">Básico</span>
+                  <span class="meter" style="--v: 1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+                <li class="lang-row">
+                  <span class="lang-code">IT</span>
+                  <span class="lang-name" data-i18n="skills.lang6">Italiano</span>
+                  <span class="lang-level" data-i18n="skills.basic">Básico</span>
+                  <span class="meter" style="--v: 1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Experiencia Secundaria y Soft Skills -->
+    <section class="section" id="trayectoria">
+      <div class="container section-grid">
+        <div class="section-aside reveal">
+          <span class="section-num">04</span>
+          <h2 class="section-label" data-i18n="additional.title">Experiencia Secundaria y Soft Skills</h2>
+        </div>
+
+        <div class="section-main">
+          <p class="section-statement reveal" data-i18n="additional.subtitle">Reconocimientos académicos, debate y liderazgo, formación musical y voluntariado.</p>
+
+          <!-- Académica -->
+          <div class="sub-block">
+            <h3 class="block-title reveal"><span data-i18n="additional.academic.title">Académica</span><span class="block-count">2024</span></h3>
+            <div class="stat-grid">
+              <div class="stat-card reveal">
+                <span class="stat-value" data-i18n="additional.academic.item1.stat">9,94</span>
+                <div>
+                  <h4 data-i18n="additional.academic.item1.title">Matrícula de Honor</h4>
+                  <p data-i18n="additional.academic.item1.desc">Bachillerato Científico-Tecnológico Manuel Peleteiro (9,94 de media).</p>
+                </div>
               </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-lightbulb skill-icon-fa"></i>
-                <span>Creatividad</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-compass skill-icon-fa"></i>
-                <span>Pensamiento crítico</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-chalkboard-user skill-icon-fa"></i>
-                <span>Capacidad didáctica</span>
+              <div class="stat-card reveal">
+                <span class="stat-value" data-i18n="additional.academic.item2.stat">3ª</span>
+                <div>
+                  <h4 data-i18n="additional.academic.item2.title">Olimpiada Informática Gallega</h4>
+                  <p data-i18n="additional.academic.item2.desc">3ª Posición.</p>
+                </div>
               </div>
             </div>
           </div>
-          
-          <!-- Columna de Otras Habilidades -->
-          <div class="skills-category">
-            <h3>Otras Habilidades</h3>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-brands fa-html5 skill-icon-fa"></i>
-                <span>Diseño Web</span>
-              </div>
+
+          <!-- Liderazgo y Debate -->
+          <div class="sub-block">
+            <h3 class="block-title reveal"><span data-i18n="additional.filterLeadership">Liderazgo y Debate</span><span class="block-count">2022 – 2025</span></h3>
+
+            <ul class="chip-list reveal" aria-label="Soft skills">
+              <li data-i18n="additional.soft.s1">Liderazgo</li>
+              <li data-i18n="additional.soft.s2">Debate</li>
+              <li data-i18n="additional.soft.s3">Oratoria</li>
+              <li data-i18n="additional.soft.s4">Comunicación</li>
+              <li data-i18n="additional.soft.s5">Pensamiento Crítico</li>
+              <li data-i18n="additional.soft.s6">Capacidad Didáctica</li>
+            </ul>
+
+            <ol class="entry-list entry-list-compact">
+              <li class="entry reveal">
+                <span class="entry-date">2023 – 2025</span>
+                <div class="entry-body">
+                  <h4 class="entry-title" data-i18n="additional.leadership.item1.title">Modelo de Parlamento Europeo</h4>
+                  <p class="entry-org" data-i18n="additional.leadership.item1.desc">Presidente de las sesiones escolar, autonómica y nacional en el Congreso de los Diputados.</p>
+                </div>
+              </li>
+              <li class="entry reveal">
+                <span class="entry-date">2025</span>
+                <div class="entry-body">
+                  <h4 class="entry-title" data-i18n="additional.leadership.item2.title">Modelo gallego de Naciones Unidas</h4>
+                  <p class="entry-org" data-i18n="additional.leadership.item2.desc">Delegado en la Asamblea General.</p>
+                </div>
+              </li>
+              <li class="entry reveal">
+                <span class="entry-date">2023</span>
+                <div class="entry-body">
+                  <h4 class="entry-title" data-i18n="additional.leadership.item3.title">Liga de Debate CICAE</h4>
+                  <p class="entry-org" data-i18n="additional.leadership.item3.desc">Orador y juez en la fase nacional de debate en inglés.</p>
+                </div>
+              </li>
+              <li class="entry reveal">
+                <span class="entry-date">2022 – 2023</span>
+                <div class="entry-body">
+                  <h4 class="entry-title" data-i18n="additional.leadership.item4.title">Modelo de Parlamento Europeo</h4>
+                  <p class="entry-org" data-i18n="additional.leadership.item4.desc">Delegado en las sesiones escolar, autonómica y nacional en el Congreso de los Diputados.</p>
+                </div>
+              </li>
+              <li class="entry reveal">
+                <span class="entry-date" data-i18n="additional.leadership.item5.date">Programa Escolar</span>
+                <div class="entry-body">
+                  <h4 class="entry-title" data-i18n="additional.leadership.item5.title">Programa de debate escolar Manuel Peleteiro</h4>
+                  <p class="entry-org" data-i18n="additional.leadership.item5.desc">Juez de mesa e instructor.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Musical + Voluntariado -->
+          <div class="split-grid">
+            <div class="sub-block">
+              <h3 class="block-title reveal"><span data-i18n="additional.music.title">Musical</span><span class="block-count">2018 – 2024</span></h3>
+              <ol class="entry-list entry-list-stacked">
+                <li class="entry reveal">
+                  <span class="entry-date">2018 – 2024</span>
+                  <div class="entry-body">
+                    <h4 class="entry-title" data-i18n="additional.music.item1.title">Grado Profesional — Viola</h4>
+                    <p class="entry-org" data-i18n="additional.music.item1.desc">Grado Profesional en la especialidad de Viola.</p>
+                  </div>
+                </li>
+                <li class="entry reveal">
+                  <span class="entry-date">2018 – 2024</span>
+                  <div class="entry-body">
+                    <h4 class="entry-title" data-i18n="additional.music.item2.title">Grado Profesional — Percusión</h4>
+                    <p class="entry-org" data-i18n="additional.music.item2.desc">Grado Profesional en la especialidad de Percusión.</p>
+                  </div>
+                </li>
+                <li class="entry reveal">
+                  <span class="entry-date">2021 – 2022</span>
+                  <div class="entry-body">
+                    <h4 class="entry-title" data-i18n="additional.music.item3.title">Curso de Especialización Instrumental</h4>
+                    <p class="entry-org" data-i18n="additional.music.item3.desc">Escuela de Altos Estudios Musicales en la especialidad de Viola.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-video skill-icon-fa"></i>
-                <span>Edición de vídeo avanzada</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-cube skill-icon-fa"></i>
-                <span>Modelado 3D</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-image skill-icon-fa"></i>
-                <span>Edición de imagen</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-film skill-icon-fa"></i>
-                <span>Producción audiovisual</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-print skill-icon-fa"></i>
-                <span>Impresión 3D</span>
-              </div>
-            </div>
-            
-            <div class="skill-item">
-              <div class="skill-info">
-                <i class="fa-solid fa-palette skill-icon-fa"></i>
-                <span>Diseño gráfico</span>
+
+            <div class="sub-block">
+              <h3 class="block-title reveal"><span data-i18n="additional.volunteer.title">Programas de Voluntariado</span><span class="block-count" data-i18n="additional.volunteer.date">2024 – Presente</span></h3>
+              <div class="quote-card reveal">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+                <p data-i18n="additional.volunteer.desc">Voluntario en programa de apoyo socioeducativo a niños y adolescentes en riesgo de exclusión social.</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
-      
-      <section class="skills-section language-section">
-        <h2>Idiomas</h2>
-        <div class="language-container">
-          <div class="language-item">
-            <div class="language-info">
-              <img src="https://flagcdn.com/w40/es.png" class="flag" alt="Bandera de España">
-              <span>Castellano</span>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 100%;"></div>
-              </div>
-              <span class="level">Nativo</span>
-            </div>
-          </div>
-          
-          <div class="language-item">
-            <div class="language-info">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Flag_of_Galicia.svg/40px-Flag_of_Galicia.svg.png" class="flag" alt="Bandera de Galicia">
-              <span>Gallego</span>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 100%;"></div>
-              </div>
-              <span class="level">Nativo</span>
-            </div>
-          </div>
-          
-          <div class="language-item">
-            <div class="language-info">
-              <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="Bandera del Reino Unido">
-              <span>Inglés</span>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 95%;"></div>
-              </div>
-              <span class="level">C2</span>
-            </div>
-          </div>
-          
-          <div class="language-item">
-            <div class="language-info">
-              <img src="https://flagcdn.com/w40/de.png" class="flag" alt="Bandera de Alemania">
-              <span>Alemán</span>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 25%;"></div>
-              </div>
-              <span class="level">A2</span>
-            </div>
-          </div>
-          
-          <div class="language-item">
-            <div class="language-info">
-              <img src="https://flagcdn.com/w40/fr.png" class="flag" alt="Bandera de Francia">
-              <span>Francés</span>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: 15%;"></div>
-              </div>
-              <span class="level">Básico</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section class="projects-section">
-        <h2>Proyectos</h2>
-        <div class="card-grid card-grid-2">
-          <div class="card project-card">
-            <h3>Chatbot IA</h3>
-            <img src="mychatbot.jpg" class="project-image" alt="Chatbot IA">
-            <div class="button-group">
-              <button onclick="window.open('https://github.com/DimensionPardo/chatbot')">Repo Github</button>
-              <button>Demo</button>
-            </div>
-          </div>
-      
-          <div class="card project-card">
-            <h3>Clasificador de imágenes IA</h3>
-            <img src="person.jpg" class="project-image" alt="Clasificador de imágenes">
-            <div class="button-group">
-              <button onclick="window.open('https://github.com/DimensionPardo/Clasificador-Imagenes-Universal/')">Repo Github</button>
-              <button>Demo</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section class="contact-section">
-        <h2>Contáctame</h2>
-        <a href="mailto:pabloparper@gmail.com" class="email-button">
-          <button>Escríbeme un correo</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contacto / Footer -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="footer-cta reveal">
+        <p class="footer-kicker" data-i18n="footer.kicker">Contacto</p>
+        <h2 class="footer-title" data-i18n="footer.cta">¿Hablamos?</h2>
+        <p class="footer-sub" data-i18n="footer.ctaSub">Abierto a proyectos, colaboraciones e investigación en Inteligencia Artificial.</p>
+        <a href="mailto:pabloparper@gmail.com" class="footer-mail">
+          <span>pabloparper@gmail.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9"></path>
+          </svg>
         </a>
-        <p><strong>Correo: pabloparper@gmail.com</strong></p>
-        <div id="contact-form">
-          <script type="text/javascript" src="https://form.jotform.com/jsform/223564273533052"></script>
+        <div class="footer-links">
+          <a href="tel:+34617581796">+34 617 58 17 96</a>
+          <a href="Curriculum%20Espa%C3%B1ol.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.cvEs">Currículum (Español)</a>
+          <a href="Curriculum%20Ingl%C3%A9s.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.cvEn">Resume (English)</a>
         </div>
-      </section>
-    </main>
-    
-    <script src="script.js"></script>
-  </body>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Juan Pablo Pardo Pérez</p>
+        <a href="#top" class="back-top" data-i18n="footer.top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
 </html>
